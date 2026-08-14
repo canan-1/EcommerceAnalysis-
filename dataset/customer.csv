@@ -1,0 +1,11 @@
+CustomerID,Age,City,Product,Price,VisitCount,Purchased
+1,25,Ankara,Laptop,25000,5,Yes
+2,31,İstanbul,Phone,18000,2,No
+3,22,İzmir,Tablet,12000,6,Yes
+4,45,Bursa,Laptop,28000,1,No
+5,29,Antalya,Headphones,2500,8,Yes
+6,38,Ankara,Phone,17000,3,Yes
+7,27,İstanbul,Monitor,8500,4,No
+8,34,İzmir,Laptop,30000,7,Yes
+9,41,Bursa,Keyboard,1200,2,No
+10,23,Antalya,Mouse,800,9,Yes

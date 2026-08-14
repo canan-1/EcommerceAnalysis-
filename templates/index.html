@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Customer Analytics System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-4">
+
+    <h1 class="text-center mb-4">
+        🛒 E-Commerce Customer Analytics System
+    </h1>
+
+    <!-- Filter -->
+
+    <div class="card shadow p-4 mb-4">
+
+        <form method="POST">
+
+            <div class="row">
+
+                <div class="col-md-5">
+
+                    <label class="form-label">
+                        <b>Select City</b>
+                    </label>
+
+                    <select class="form-select" name="city">
+
+                        <option value="All"
+                        {% if selected_city=="All" %}selected{% endif %}>
+                            All
+                        </option>
+
+                        {% for city in cities %}
+
+                        <option value="{{ city }}"
+                        {% if selected_city==city %}selected{% endif %}>
+
+                            {{ city }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-5">
+
+                    <label class="form-label">
+                        <b>Select Product</b>
+                    </label>
+
+                    <select class="form-select" name="product">
+
+                        <option value="All"
+                        {% if selected_product=="All" %}selected{% endif %}>
+                            All
+                        </option>
+
+                        {% for product in products %}
+
+                        <option value="{{ product }}"
+                        {% if selected_product==product %}selected{% endif %}>
+
+                            {{ product }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-2 d-flex align-items-end">
+
+                    <button class="btn btn-primary w-100">
+
+                        Filter
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- Statistics -->
+
+    <div class="row">
+
+        <div class="col-md-4">
+
+            <div class="card text-center shadow">
+
+                <div class="card-body">
+
+                    <h5>👥 Total Customers</h5>
+
+                    <h2>{{ total_customers }}</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card text-center shadow">
+
+                <div class="card-body">
+
+                    <h5>🎂 Average Age</h5>
+
+                    <h2>{{ average_age }}</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card text-center shadow">
+
+                <div class="card-body">
+
+                    <h5>💰 Average Price</h5>
+
+                    <h2>{{ average_price }} TL</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="text-center mt-4">
+
+        <a href="/upload" class="btn btn-success">
+
+            📁 Upload CSV File
+
+        </a>
+
+        <br><br>
+
+        <a href="/download" class="btn btn-warning">
+
+            📥 Download Excel
+
+        </a>
+
+        <br><br>
+
+        <a href="/pdf" class="btn btn-danger">
+
+            📄 Download PDF Report
+
+        </a>
+
+    </div>
+
+    <hr class="my-5">
+
+    <h2 class="text-center">
+
+        📊 Charts
+
+    </h2>
+
+    <div class="row mt-4">
+
+        <div class="col-md-6 text-center">
+
+            <h4>Sales by Product</h4>
+
+            <img src="{{ url_for('static', filename='images/sales_chart.png') }}"
+                 class="img-fluid shadow rounded">
+
+        </div>
+
+        <div class="col-md-6 text-center">
+
+            <h4>Customers by City</h4>
+
+            <img src="{{ url_for('static', filename='images/city_chart.png') }}"
+                 class="img-fluid shadow rounded">
+
+        </div>
+
+    </div>
+
+    <div class="row mt-4">
+
+        <div class="col-md-6 text-center">
+
+            <h4>Age Distribution</h4>
+
+            <img src="{{ url_for('static', filename='images/age_distribution.png') }}"
+                 class="img-fluid shadow rounded">
+
+        </div>
+
+        <div class="col-md-6 text-center">
+
+            <h4>Product Distribution</h4>
+
+            <img src="{{ url_for('static', filename='images/product_distribution.png') }}"
+                 class="img-fluid shadow rounded">
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

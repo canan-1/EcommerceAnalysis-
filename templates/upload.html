@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload CSV File</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <div class="card shadow p-4">
+
+        <h2 class="text-center mb-4">📁 Upload CSV File</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <input
+                type="file"
+                name="file"
+                accept=".csv"
+                class="form-control"
+            >
+
+            <br>
+
+            <button class="btn btn-primary w-100">
+                Upload File
+            </button>
+
+        </form>
+
+        {% if total_rows %}
+
+        <hr>
+
+        <h3>First 10 Records</h3>
+
+        <div class="table-responsive">
+            {{ table|safe }}
+        </div>
+
+        <p><strong>Total Rows:</strong> {{ total_rows }}</p>
+
+        <p><strong>Total Columns:</strong> {{ total_columns }}</p>
+
+        {% endif %}
+
+        <hr>
+
+        <a href="/" class="btn btn-success">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
